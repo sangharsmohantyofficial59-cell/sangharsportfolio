@@ -264,6 +264,8 @@ export const AboutSection: React.FC = () => {
                 <img
                   src={aboutImg}
                   alt="Sanghars Mohanty"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top filter brightness-[0.94] contrast-[1.06] saturate-[1.02] group-hover:brightness-105 group-hover:contrast-[1.12] transition-all duration-700 ease-out"
                 />
 

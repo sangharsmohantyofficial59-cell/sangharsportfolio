@@ -1,6 +1,15 @@
 // src/components/ExperienceSection.tsx
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+
+interface ProjectNode {
+  id: string;
+  title: string;
+  description: string;
+  details: string[];
+  tech?: string[];
+  metrics?: { label: string; value: string }[];
+}
 
 interface RouteStop {
   id: string;
@@ -8,6 +17,7 @@ interface RouteStop {
   title: string;
   organization: string;
   description: string;
+  projects?: ProjectNode[];
 }
 
 const journey: RouteStop[] = [
@@ -16,7 +26,62 @@ const journey: RouteStop[] = [
     year: '2025 - PRESENT',
     title: 'PROJECT MANAGER',
     organization: 'ISERVEU TECHNOLOGIES PVT. LTD.',
-    description: 'Owning delivery for NSDL Agency Banking and the TAV2 Prepaid Card product — running daily Agile ceremonies across Tech, Product, QA & Implementation, and piloting AI-assisted spec-driven prototyping.',
+    description: 'Managing delivery across agency banking, prepaid card and access server control projects.',
+    projects: [
+      {
+        id: 'nsdl-agency-banking',
+        title: 'NSDL AGENCY BANKING',
+        description:
+          'End-to-end ownership of NSDL Agency Banking delivery — coordinating Tech, Product, QA and Implementation teams through daily Agile ceremonies to take the product from requirement to a 7-month production go-live across five core services.',
+        details: [],
+        tech: ['Agile / Scrum', 'Jira', 'AEPS', 'Core banking', 'DMT', 'UPI Cashpoint', 'Stakeholder Mgmt'],
+        metrics: [
+          { label: 'TIMELINE', value: '7-Month Go-Live' },
+          { label: 'SCOPE', value: '5 Core Products' },
+          { label: 'TEAM', value: '10-12 Members' },
+        ],
+      },
+      {
+        id: 'prepaid-card',
+        title: 'PREPAID CARD PRODUCT IMPLEMENTATION & INTEGRATION',
+        description:
+          'Project management of prepaid card product implementation for new clients, coordinating integration requirements, existing product capabilities, newly developed modules and cross-functional delivery activities.',
+        details: [
+          'Managing implementation and integration of the existing prepaid card product for new clients.',
+          'Coordinating client implementation requirements and integration activities.',
+          'Coordinating newly developed product modules and enhancements with product teams.',
+          'Coordinating product, development and stakeholders; tracking tickets, progress, dependencies and blockers.',
+          'Managing Jira-based ticket analysis, cross-functional release cycles and defect resolution ahead of deployment windows.',
+          'Coordinating testing, release readiness and production deployment.',
+        ],
+        tech: [
+          'Project Management',
+          'Fintech',
+          'Prepaid Card',
+          'Client Implementation',
+          'Product Integration',
+          'Module Coordination',
+          'Ticket Tracking',
+          'Testing',
+          'Release Management',
+          'Jira',
+          'QA Coordination',
+          'Defect Tracking',
+        ],
+      },
+      {
+        id: 'acs',
+        title: 'ACS — ACCESS SERVER CONTROL',
+        description: 'Project execution and delivery coordination across the delivery lifecycle.',
+        details: [
+          'Managing ticket tracking, follow-ups, prioritization and progress.',
+          'Coordinating with product, development and testing teams.',
+          'Managing requirements, blockers, risks and dependencies.',
+          'Coordinating testing, deployment readiness and production releases.',
+          'Taking project ownership across the delivery lifecycle.',
+        ],
+      },
+    ],
   },
   {
     id: '02',
@@ -43,6 +108,8 @@ const journey: RouteStop[] = [
 
 export const ExperienceSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isCurrentRoleExpanded, setIsCurrentRoleExpanded] = useState(false);
+  const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -144,26 +211,183 @@ export const ExperienceSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3
-                    className="text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#F7E7C4] transition-colors mb-1 leading-none"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                  >
-                    {stop.title}
-                  </h3>
-                  
-                  <span 
-                    className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
-                    style={{ fontFamily: "'Montserrat', sans-serif" }}
-                  >
-                    {stop.organization}
-                  </span>
-                  
-                  <p 
-                    className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-[1.7] max-w-lg group-hover:text-[#D5CBC0] transition-colors"
-                    style={{ fontFamily: "'Montserrat', sans-serif" }}
-                  >
-                    {stop.description}
-                  </p>
+                  {stop.projects ? (
+                    <>
+                      <button
+                        type="button"
+                        aria-expanded={isCurrentRoleExpanded}
+                        aria-controls={`experience-details-${stop.id}`}
+                        onClick={() => setIsCurrentRoleExpanded((expanded) => !expanded)}
+                        className="w-full text-left rounded-sm focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D4AF37] focus-visible:outline-offset-4"
+                      >
+                        <span
+                          className="block text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#F7E7C4] transition-colors mb-1 leading-none"
+                          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                        >
+                          {stop.title}
+                        </span>
+                        <span
+                          className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                          style={{ fontFamily: "'Montserrat', sans-serif" }}
+                        >
+                          {stop.organization}
+                        </span>
+                        <span className="flex items-start justify-between gap-4">
+                          <span
+                            className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-[1.7] max-w-lg group-hover:text-[#D5CBC0] transition-colors"
+                            style={{ fontFamily: "'Montserrat', sans-serif" }}
+                          >
+                            {stop.description}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="shrink-0 text-lg leading-none text-[#D4AF37]"
+                          >
+                            {isCurrentRoleExpanded ? '−' : '+'}
+                          </span>
+                        </span>
+                      </button>
+
+                      <motion.div
+                        id={`experience-details-${stop.id}`}
+                        initial={false}
+                        animate={{
+                          height: isCurrentRoleExpanded ? 'auto' : 0,
+                          opacity: isCurrentRoleExpanded ? 1 : 0,
+                        }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                        aria-hidden={!isCurrentRoleExpanded}
+                        inert={!isCurrentRoleExpanded}
+                      >
+                        <div className="relative mt-5 ml-1 sm:ml-3 pl-5 sm:pl-7 border-l border-[#8C6D4F]/40 space-y-4 max-w-2xl">
+                          {stop.projects.map((project) => {
+                            const isProjectExpanded = Boolean(expandedProjects[project.id]);
+                            const projectPanelId = `project-details-${project.id}`;
+
+                            return (
+                              <div key={project.id} className="relative">
+                                <span className="absolute -left-[1.35rem] sm:-left-[1.85rem] top-3 w-2 h-2 rounded-full bg-[#120F0C] border border-[#8C6D4F]" />
+                                <button
+                                  type="button"
+                                  aria-expanded={isProjectExpanded}
+                                  aria-controls={projectPanelId}
+                                  onClick={() =>
+                                    setExpandedProjects((current) => ({
+                                      ...current,
+                                      [project.id]: !current[project.id],
+                                    }))
+                                  }
+                                  className="w-full flex items-start justify-between gap-4 text-left px-4 py-3 rounded-sm border border-[#8C6D4F]/30 bg-[#100D0B]/70 hover:border-[#D4AF37]/70 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D4AF37] focus-visible:outline-offset-2"
+                                >
+                                  <span>
+                                    <span
+                                      className="block text-xl sm:text-2xl tracking-wide text-white group-hover:text-[#F7E7C4] leading-tight"
+                                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                                    >
+                                      {project.title}
+                                    </span>
+                                    <span
+                                      className="block mt-1 text-[11px] sm:text-xs font-light text-[#A8988B] leading-relaxed"
+                                      style={{ fontFamily: "'Montserrat', sans-serif" }}
+                                    >
+                                      {project.description}
+                                    </span>
+                                  </span>
+                                  <span aria-hidden="true" className="shrink-0 text-lg leading-none text-[#D4AF37]">
+                                    {isProjectExpanded ? '−' : '+'}
+                                  </span>
+                                </button>
+
+                                <motion.div
+                                  id={projectPanelId}
+                                  initial={false}
+                                  animate={{
+                                    height: isProjectExpanded ? 'auto' : 0,
+                                    opacity: isProjectExpanded ? 1 : 0,
+                                  }}
+                                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                  className="overflow-hidden"
+                                  aria-hidden={!isProjectExpanded}
+                                  inert={!isProjectExpanded}
+                                >
+                                  <div className="ml-3 sm:ml-5 pl-4 py-4 border-l border-[#8C6D4F]/25 space-y-4">
+                                    {project.details.length > 0 && (
+                                      <ul className="space-y-1.5">
+                                        {project.details.map((detail) => (
+                                          <li
+                                            key={detail}
+                                            className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-[1.7]"
+                                            style={{ fontFamily: "'Montserrat', sans-serif" }}
+                                          >
+                                            <span className="mr-2 text-[#8C6D4F]">—</span>
+                                            {detail}
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+
+                                    {project.metrics && (
+                                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        {project.metrics.map((metric) => (
+                                          <div
+                                            key={metric.label}
+                                            className="p-3 rounded-sm border border-[#8C6D4F]/25 bg-[#050403]"
+                                          >
+                                            <span className="block text-[9px] font-mono text-[#A8988B]">
+                                              {metric.label}
+                                            </span>
+                                            <span className="block mt-1 text-[10px] font-mono font-medium text-[#F7E7C4]">
+                                              {metric.value}
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+
+                                    {project.tech && (
+                                      <div className="flex flex-wrap gap-2 pt-3 border-t border-[#8C6D4F]/25">
+                                        {project.tech.map((item) => (
+                                          <span
+                                            key={item}
+                                            className="px-2.5 py-1 text-[9px] font-medium tracking-[0.12em] uppercase rounded-sm border border-[#8C6D4F]/35 bg-[#171310] text-[#E8D7C5]"
+                                            style={{ fontFamily: "'Montserrat', sans-serif" }}
+                                          >
+                                            {item}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    </>
+                  ) : (
+                    <>
+                      <h3
+                        className="text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#F7E7C4] transition-colors mb-1 leading-none"
+                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      >
+                        {stop.title}
+                      </h3>
+                      <span
+                        className="block text-[10px] font-medium tracking-[0.2em] uppercase text-[#8C6D4F] mb-2"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        {stop.organization}
+                      </span>
+                      <p
+                        className="text-xs sm:text-[13px] font-light text-[#A8988B] leading-[1.7] max-w-lg group-hover:text-[#D5CBC0] transition-colors"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        {stop.description}
+                      </p>
+                    </>
+                  )}
                 </div>
               </motion.div>
             ))}

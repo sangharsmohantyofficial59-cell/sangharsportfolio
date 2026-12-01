@@ -31,16 +31,31 @@ const projects: Project[] = [
   },
   {
     number: '02',
-    title: 'Prepaid Card Product',
-    category: ' FEATURE RELEASE & PROJECT COORDINATION',
+    title: 'Prepaid Card Product Implementation & Integration',
+    category: 'CLIENT IMPLEMENTATION & RELEASE COORDINATION',
     description:
-      'Managing the Prepaid Card product roadmap — running Jira-based ticket analysis, coordinating cross-functional release cycles, and driving defect resolution ahead of deployment windows.',
+      'Project management of prepaid card product implementation for new clients, coordinating client integration requirements, existing product capabilities, newly developed product modules and cross-functional delivery activities.',
     githubUrl: 'https://www.linkedin.com/in/sanghars-mohanty-371996149',
-    tech: ['Jira', 'Release Management', 'QA Coordination', 'Defect Tracking'],
+    tech: [
+      'Project Management',
+      'Fintech',
+      'Prepaid Card',
+      'Client Implementation',
+      'Product Integration',
+      'Product Development Coordination',
+      'Jira',
+      'Ticket Tracking',
+      'Project Progress',
+      'Stakeholder Coordination',
+      'Testing',
+      'Release Management',
+      'Deployment',
+    ],
     metrics: [
       { label: 'ROLE', value: 'Project Coordination & Release Owner' },
-      { label: 'FOCUS', value: 'On-Time Deployment' },
+      { label: 'FOCUS', value: 'Client Implementation' },
       { label: 'TEAM', value: 'Cross-Functional' },
+      { label: 'DELIVERY', value: 'On-Time Deployment' },
     ],
   },
   {
@@ -69,6 +84,20 @@ const projects: Project[] = [
       { label: 'CLIENTS', value: 'Actor Portfolios' },
       { label: 'STACK', value: 'Next.js + R3F' },
       { label: 'DEPLOY', value: 'Vercel' },
+    ],
+  },
+  {
+    number: '05',
+    title: 'ACS — Access Server Control',
+    category: 'PROJECT DELIVERY',
+    description:
+      'Project management and delivery coordination across ticket tracking, product and development coordination, implementation activities, testing, deployment readiness and production releases.',
+    githubUrl: 'https://www.linkedin.com/in/sanghars-mohanty-371996149',
+    tech: ['Project Management', 'ACS', 'Product Coordination', 'Ticket Management', 'Stakeholder Management', 'Development Coordination', 'Testing', 'Release Management'],
+    metrics: [
+      { label: 'FOCUS', value: 'Delivery Execution' },
+      { label: 'COORDINATION', value: 'Product & Development' },
+      { label: 'DELIVERY', value: 'Production Release' },
     ],
   },
 ];
@@ -207,6 +236,8 @@ export const ProjectsSection: React.FC = () => {
                         <img
                           src={project.image}
                           alt={project.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-top filter brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
                             // Fallback if image fails to load

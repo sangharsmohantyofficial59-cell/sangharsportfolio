@@ -4,36 +4,49 @@ import type { Variants } from 'framer-motion';
 
 const bentoCategories = [
   {
-    title: 'PROJECT DELIVERY & AGILE',
-    badge: 'END-TO-END OWNERSHIP',
-    items: ['Agile / Scrum', 'Sprint Planning', 'Daily Stand-ups', 'Backlog Management', 'Release Coordination', 'SDLC'],
-    description: 'Owning products from requirement gathering to production go-live, running daily Agile ceremonies across Tech, Product, QA & Implementation teams.',
-    stat: '7-MONTH GO-LIVE',
+    title: 'PROJECT MANAGEMENT',
+    badge: 'DELIVERY & GOVERNANCE',
+    icon: '01',
+    items: ['Agile', 'Scrum', 'Kanban', 'Jira', 'Project Planning', 'Stakeholder Management', 'Risk Management', 'Release Management', 'UAT Coordination', 'Project Delivery', 'RAID Tracking', 'Sprint Planning'],
+    description: 'Planning and coordinating delivery from ticket tracking and prioritization through testing, release readiness and production deployment.',
+    stat: 'PROJECT DELIVERY',
     colSpan: 'lg:col-span-7',
   },
   {
-    title: 'FINTECH & BANKING DOMAIN',
-    badge: 'AGENCY BANKING',
-    items: ['AEPS', 'DMT', 'Cashout', 'Account Opening', 'UPI CashPoint', 'UPI CashFlow'],
-    description: 'Deep domain grounding in agency banking and prepaid card products, translating regulatory & business requirements into shippable features.',
-    stat: '5 CORE PRODUCTS',
+    title: 'BUSINESS ANALYSIS',
+    badge: 'REQUIREMENTS & PROCESS',
+    icon: '02',
+    items: ['Requirement Gathering', 'BRD / FRD', 'User Stories', 'Acceptance Criteria', 'Process Mapping', 'Gap Analysis', 'RTM', 'MOM Documentation'],
+    description: 'Structuring business requirements and process decisions to create traceable, testable delivery inputs for implementation teams.',
+    stat: 'REQUIREMENTS',
     colSpan: 'lg:col-span-5',
   },
   {
-    title: 'TOOLS & PMO REPORTING',
-    badge: 'TRACKING & GOVERNANCE',
-    items: ['Jira', 'Zoho Projects', 'RAID Tracking', 'MOM Documentation', 'MS Office', 'Google Sheets'],
-    description: 'Maintaining ticket hygiene, release logs, RAID registers, and stakeholder reporting that keeps delivery visible and on schedule.',
-    stat: 'PMO REPORTING',
+    title: 'FINTECH & BANKING',
+    badge: 'DOMAIN & TECHNOLOGY',
+    icon: '03',
+    items: ['Agency Banking', 'Digital Banking', 'Prepaid Card', 'Banking Technology', 'Payment Systems', 'API Integration', 'Product Implementation', 'AEPS', 'DMT', 'UPI CashPoint'],
+    description: 'Applying banking and fintech domain knowledge across agency banking, digital banking, prepaid card and payment product implementation.',
+    stat: 'FINTECH',
     colSpan: 'lg:col-span-5',
   },
   {
-    title: 'AI-ASSISTED WORKFLOWS',
-    badge: 'SPEC-DRIVEN PROTOTYPING',
-    items: ['Claude Projects', 'ChatGPT', 'Google AI Studio', 'Multi-Agent Design', 'Rapid Prototyping'],
-    description: 'Piloting AI-assisted, spec-driven workflows — including multi-agent systems that convert requirement docs into structured feature files.',
-    stat: 'NEXT-GEN MODULES',
+    title: 'DATA & ANALYTICS',
+    badge: 'INSIGHT & REPORTING',
+    icon: '04',
+    items: ['Excel', 'Power BI', 'SQL', 'KPI Reporting', 'Project Dashboards', 'Data Analysis', 'Google Sheets'],
+    description: 'Using structured reporting and dashboards to track project progress, delivery indicators and stakeholder updates.',
+    stat: 'DATA',
     colSpan: 'lg:col-span-7',
+  },
+  {
+    title: 'AI & PRODUCTIVITY',
+    badge: 'ASSISTED WORKFLOWS',
+    icon: '05',
+    items: ['ChatGPT', 'Gemini', 'Claude', 'AI-Assisted Workflows', 'Prompt Engineering', 'Workflow Automation', 'Google AI Studio'],
+    description: 'Using AI tools to support documentation, analysis, workflow design and productivity across project and business activities.',
+    stat: 'AI',
+    colSpan: 'lg:col-span-12',
   },
 ];
 
@@ -139,9 +152,14 @@ export const SkillsSection: React.FC = () => {
 
               {/* Card Meta Header */}
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
-                  {block.badge}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#17130F] text-[9px] font-mono text-[#D4AF37] group-hover:border-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
+                    {block.icon}
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
+                    {block.badge}
+                  </span>
+                </div>
                 <span className="text-[10px] font-mono px-2.5 py-0.5 border border-[#8C6D4F]/40 text-[#C4B5A5] bg-[#17130F] group-hover:border-[#D4AF37]/50 group-hover:text-white transition-all">
                   {block.stat}
                 </span>
@@ -177,6 +195,43 @@ export const SkillsSection: React.FC = () => {
               </div>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Areas of Expertise */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.8 }}
+          className="mt-6 p-6 sm:p-8 rounded-sm border border-[#8C6D4F]/35 bg-[#100D0B]/85"
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37]">
+              AREAS OF EXPERTISE
+            </span>
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-[#8C6D4F]/40 to-transparent" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              'Agency Banking',
+              'Digital Banking',
+              'Prepaid Card Implementation',
+              'Access Server Control',
+              'Project Delivery',
+              'Business Analysis',
+              'API Integration',
+              'Stakeholder Management',
+              'Product Development Coordination',
+            ].map((area) => (
+              <span
+                key={area}
+                className="px-3.5 py-1.5 text-[10.5px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/35 bg-[#171310] text-[#E8D7C5] hover:border-[#D4AF37]/70 hover:text-white transition-all duration-300"
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
+              >
+                {area}
+              </span>
+            ))}
+          </div>
         </motion.div>
 
       </div>

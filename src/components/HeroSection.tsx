@@ -29,11 +29,15 @@ const fadeUpVariants: Variants = {
 };
 
 const navItems = [
+  { name: 'HOME', href: '#home' },
   { name: 'ABOUT', href: '#about' },
-  { name: 'PROJECTS', href: '#work' },
-  { name: 'SKILLS', href: '#skills' },
-  { name: 'VENTURES', href: '#ventures' },
   { name: 'EXPERIENCE', href: '#experience' },
+  { name: 'SKILLS', href: '#skills' },
+  { name: 'PROJECTS', href: '#work' },
+  { name: 'BLOG', href: '#blog' },
+  { name: 'TOOLKIT', href: '#toolkit' },
+  { name: 'RESUME', href: '#resume' },
+  { name: 'VENTURES', href: '#ventures' },
   { name: 'CONTACT', href: '#contact' },
 ];
 
@@ -50,7 +54,7 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative w-screen h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
+    <section id="home" aria-label="Home" className="relative w-screen h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
       {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
       {cursorPos.x >= 0 && (
         <motion.div
@@ -90,7 +94,7 @@ export const HeroSection: React.FC = () => {
         {/* Navigation Bar */}
         <header className="relative flex items-center justify-between w-full pointer-events-auto">
           <a
-            href="#"
+            href="#home"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             className="text-xs sm:text-sm font-semibold tracking-[0.35em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
@@ -101,7 +105,8 @@ export const HeroSection: React.FC = () => {
 
           {/* Navigation Links */}
           <nav
-            className="hidden md:flex items-center space-x-8 lg:space-x-10 text-[11px] tracking-[0.28em] font-light uppercase text-[#C4B5A5] absolute left-1/2 -translate-x-1/2"
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-x-0.5 lg:gap-x-1 text-[8px] lg:text-[9px] xl:text-[10px] tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.14em] font-light uppercase text-[#C4B5A5] absolute left-[42%] lg:left-1/2 -translate-x-1/2"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
             {navItems.map((item) => (
@@ -239,6 +244,7 @@ export const HeroSection: React.FC = () => {
 
               {/* Resume Download */}
               <motion.a
+                id="resume"
                 href={resumeUrl}
                 download="Resume_Sanghars_Mohanty.docx"
                 onMouseEnter={() => setIsHovered(true)}
