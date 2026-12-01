@@ -5,45 +5,44 @@ interface ToolkitResource {
   number: string;
   title: string;
   description: string;
-  downloadUrl: string | null;
 }
 
 const resources: ToolkitResource[] = [
   {
     number: '01',
     title: 'PROJECT STATUS REPORT',
-    description: 'A project update format for progress, milestones, risks and upcoming work.',
-    downloadUrl: null,
+    description:
+      'A structured reporting format to communicate project progress, completed milestones, upcoming activities, key risks, blockers and overall project health to stakeholders.',
   },
   {
     number: '02',
     title: 'RAID LOG',
-    description: 'A register structure for risks, assumptions, issues and dependencies.',
-    downloadUrl: null,
+    description:
+      'A project tracking tool used to monitor Risks, Assumptions, Issues and Dependencies, helping project managers identify challenges early and manage them throughout the project lifecycle.',
   },
   {
     number: '03',
     title: 'UAT TRACKER',
-    description: 'A place to track test scenarios, execution outcomes and defects.',
-    downloadUrl: null,
+    description:
+      'Track user acceptance testing scenarios, test results, defects, assigned owners and sign-off status to ensure the product meets business requirements before release.',
   },
   {
     number: '04',
     title: 'SPRINT TRACKER',
-    description: 'A sprint-level view of work items, ownership and delivery status.',
-    downloadUrl: null,
+    description:
+      'Monitor sprint tasks, user stories, task owners, sprint progress, blockers and completion status to support Agile team delivery and sprint planning.',
   },
   {
     number: '05',
     title: 'PROJECT PLAN',
-    description: 'A planning structure for tasks, owners, dates and dependencies.',
-    downloadUrl: null,
+    description:
+      'A structured project roadmap covering scope, key activities, milestones, timelines, responsibilities, dependencies and delivery phases to keep execution organized.',
   },
   {
     number: '06',
     title: 'MEETING MINUTES',
-    description: 'A meeting record format for discussion points, decisions and actions.',
-    downloadUrl: null,
+    description:
+      'Capture meeting discussions, decisions, action items, assigned owners and deadlines to ensure clear communication and accountability across stakeholders.',
   },
 ];
 
@@ -110,23 +109,10 @@ export const ToolkitSection: React.FC = () => (
             className="relative p-6 rounded-sm border border-[#8C6D4F]/35 bg-[#100D0B]/85 overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent" />
-            <div className="flex items-center justify-between gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-5">
               <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#17130F] text-[9px] font-mono text-[#D4AF37]">
                 {resource.number}
               </span>
-              {resource.downloadUrl ? (
-                <a
-                  href={resource.downloadUrl}
-                  download
-                  className="text-[9px] font-mono tracking-[0.16em] uppercase text-[#D4AF37] hover:text-[#F7E7C4] transition-colors text-right"
-                >
-                  DOWNLOAD TEMPLATE ↗
-                </a>
-              ) : (
-                <span className="text-[9px] font-mono tracking-[0.16em] uppercase text-[#8C6D4F] text-right">
-                  FILE NOT AVAILABLE
-                </span>
-              )}
             </div>
             <h3
               className="text-2xl sm:text-3xl tracking-wide text-white mb-2"
