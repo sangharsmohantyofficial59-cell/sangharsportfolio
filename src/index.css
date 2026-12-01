@@ -7,3 +7,39 @@ html, body {
   overflow-x: hidden;
   background-color: #000;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.primary-nav-link {
+  transition: color 300ms ease;
+}
+
+.primary-nav-link:hover,
+.primary-nav-link:focus-visible,
+.primary-nav-link[aria-current="location"] {
+  color: #D4AF37;
+}
+
+.primary-nav-link-indicator {
+  width: 0;
+  background-color: rgba(212, 175, 55, 0.5);
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.primary-nav-link:hover .primary-nav-link-indicator,
+.primary-nav-link:focus-visible .primary-nav-link-indicator,
+.primary-nav-link[aria-current="location"] .primary-nav-link-indicator {
+  width: 100%;
+}
+
+.primary-nav-link[aria-current="location"] .primary-nav-link-indicator {
+  background-color: rgba(212, 175, 55, 0.7);
+}

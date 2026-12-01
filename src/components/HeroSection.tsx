@@ -34,9 +34,6 @@ const navItems = [
   { name: 'EXPERIENCE', href: '#experience' },
   { name: 'SKILLS', href: '#skills' },
   { name: 'PROJECTS', href: '#work' },
-  { name: 'BLOG', href: '#blog' },
-  { name: 'TOOLKIT', href: '#toolkit' },
-  { name: 'RESUME', href: '#resume' },
   { name: 'VENTURES', href: '#ventures' },
   { name: 'CONTACT', href: '#contact' },
 ];
@@ -44,6 +41,7 @@ const navItems = [
 export const HeroSection: React.FC = () => {
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -51,6 +49,28 @@ export const HeroSection: React.FC = () => {
     };
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection) {
+          setActiveSection(visibleSection.target.id);
+        }
+      },
+      { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -106,21 +126,29 @@ export const HeroSection: React.FC = () => {
           {/* Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-x-0.5 lg:gap-x-1 text-[8px] lg:text-[9px] xl:text-[10px] tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.14em] font-light uppercase text-[#C4B5A5] absolute left-[42%] lg:left-1/2 -translate-x-1/2"
+            className="hidden md:flex items-center justify-between max-w-[1280px] mx-auto text-[8px] lg:text-[9px] xl:text-[10px] tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.14em] font-light uppercase text-[#C4B5A5] absolute left-16 right-48"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                className="relative group py-1 transition-colors duration-300 hover:text-[#FFF5EB]"
-              >
-                {item.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#D4AF37]/50 transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  className="primary-nav-link relative py-1 cursor-pointer"
+                >
+                  {item.name}
+                  <span
+                    aria-hidden="true"
+                    className="primary-nav-link-indicator absolute bottom-0 left-0 h-[1px]"
+                  />
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Actions: Instagram + Let's Talk */}
@@ -181,19 +209,19 @@ export const HeroSection: React.FC = () => {
                 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[7.8rem] tracking-tight uppercase leading-[0.83]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                {/* Line 1: I BUILD */}
+                {/* Line 1 */}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
                   I LEAD
                 </span>
 
-                {/* Line 2: DIGITAL */}
+                {/* Line 2 */}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-                  PRODUCT
+                  DIGITAL
                 </span>
 
-                {/* Line 3: EXPERIENCES */}
+                {/* Line 3 */}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#DFBE8A] via-[#9B7640] to-[#342410] drop-shadow-[0_10px_30px_rgba(155,118,64,0.4)]">
-                  DELIVERY
+                  DELIVERY.
                 </span>
               </h1>
             </motion.div>
@@ -204,7 +232,7 @@ export const HeroSection: React.FC = () => {
                 className="text-[10px] sm:text-[11px] md:text-xs font-normal tracking-[0.28em] uppercase text-[#C4B29E]"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
-                PROJECT MANAGER <span className="text-[#8C6D4F] mx-1">•</span> FINTECH DELIVERY <span className="text-[#8C6D4F] mx-1">•</span> AI-ASSISTED PROTOTYPING
+                PROJECT MANAGER <span className="text-[#8C6D4F] mx-1">•</span> WEB DEVELOPER <span className="text-[#8C6D4F] mx-1">•</span> DIGITAL STRATEGIST <span className="text-[#8C6D4F] mx-1">•</span> AI-ASSISTED PROTOTYPING
               </p>
             </motion.div>
 
@@ -215,9 +243,7 @@ export const HeroSection: React.FC = () => {
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
               <p>
-                I turn complex fintech requirements into shipped products — coordinating Tech, Product, QA &amp; Implementation teams from spec to production go-live.
-                <br />
-                Where structured Agile delivery meets AI-assisted prototyping.
+                I manage fintech and technology delivery from ticket tracking and requirements through testing and deployment. I build modern websites and digital experiences, support business growth through digital marketing and social media, and experiment with AI-assisted workflows.
               </p>
             </motion.div>
 
